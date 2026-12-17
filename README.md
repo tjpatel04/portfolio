@@ -1,8 +1,10 @@
 # TJ Patel portfolio
 
+### [tj-patel.vercel.app](https://tj-patel.vercel.app)
+
 My work as a deck of cards. Scroll, swipe or use the arrow keys, then open a card for the short version of each job and project.
 
-![The portfolio: a stack of animated cards, with TJ Patel, software engineer at the front](docs/preview.png)
+[![The portfolio: a stack of animated cards, with TJ Patel, software engineer at the front](docs/preview.png)](https://tj-patel.vercel.app)
 
 **Software engineer**, working as a forward deployed engineer at Ajaia. Carnegie Mellon '26, Statistics and Machine Learning.
 
