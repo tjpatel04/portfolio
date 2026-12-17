@@ -121,9 +121,6 @@ button { padding: 0; border: 0; background: none; color: inherit; font: inherit;
 .levels button { min-height: 44px; padding: 0 18px; border-radius: 22px; background: #fff; }
 .levels [aria-pressed='true'] { background: var(--ink); color: #fff; }
 .score { margin-top: 8px; font: 13px var(--mono); text-align: center; }
-.source { margin-top: 18px; }
-.source summary { min-height: 44px; padding-block: 10px; cursor: pointer; }
-.source pre { margin: 0; padding: 14px; overflow-x: auto; border-radius: 10px; background: #0b1020; color: #dce8f5; font: 12px/1.55 var(--mono); }
 
 /* No script: one long readable page */
 .js .sheets { display: none; }

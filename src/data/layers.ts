@@ -35,7 +35,7 @@ export interface Layer {
 export const person = {
   name: 'TJ Patel',
   role: 'Software engineer',
-  email: 'tpatel@alumni.cmu.edu',
+  email: 'tjpatel1809@gmail.com',
   github: 'https://github.com/tjpatel04',
   linkedin: 'https://www.linkedin.com/in/tejas-patel-3aa7b0254/',
   resume: '/tj-patel-resume.pdf',
@@ -155,11 +155,11 @@ export const layers: Layer[] = [
   },
   {
     id: 'mok', title: 'Mok Sports', kind: 'Software engineer', when: '2025',
-    line: 'The backend for a fantasy football app.',
+    line: 'As a software engineer at Mok Sports, I helped build the backend for a fantasy football app.',
     points: [
-      'Built the backend from concept through deployment, alongside the app’s other developers.',
-      'Created REST endpoints serving live data from SQL on AWS RDS.',
-      'Documented the database and API so the app could be maintained and scaled.',
+      'Worked with other developers to design, build, and deploy the backend.',
+      'Built REST API endpoints that sent live data from a SQL database on AWS RDS to the app.',
+      'Documented the database and API so other developers could maintain and extend the app.',
     ],
     stack: ['C#', 'REST API', 'SQL', 'AWS RDS', 'Azure Data Studio'],
   },
@@ -214,13 +214,13 @@ export const layers: Layer[] = [
     id: 'bee', title: 'Flying Bees', kind: 'My first coding project', when: 'Spring 2023',
     line: 'The first thing I ever coded. You can play it.',
     points: [
-      'A Python game inspired by Google’s Earth Day bee.',
+      'Inspired by Google’s 2020 Earth Day bee game.',
       'Collect pollen, then find a flower of the same color to grow it.',
       'Two helper bees hunt for the nearest useful flower by themselves.',
       'Ported to the browser with the original speeds and slightly wobbly flower math.',
     ],
     stack: ['Python', 'CMU Graphics', 'Object-oriented programming'],
-    links: [['Original source', 'https://github.com/tjpatel04/Flying-Bees']],
+    links: [['View the full game code on GitHub', 'https://github.com/tjpatel04/Flying-Bees']],
   },
   {
     id: 'beyond', title: 'Sigma Phi Epsilon', kind: 'Leadership', when: 'Carnegie Mellon',

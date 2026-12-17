@@ -8,7 +8,7 @@ My work and career as a deck of cards. Scroll, swipe or use the arrow keys, then
 
 **Software engineer**, working as a forward deployed engineer at Ajaia. Carnegie Mellon '26, Statistics and Machine Learning.
 
-[LinkedIn](https://www.linkedin.com/in/tejas-patel-3aa7b0254/) | [Resume](public/tj-patel-resume.pdf) | [Email](mailto:tpatel@alumni.cmu.edu)
+[LinkedIn](https://www.linkedin.com/in/tejas-patel-3aa7b0254/) | [Resume](public/tj-patel-resume.pdf) | [Email](mailto:tjpatel1809@gmail.com)
 
 ## Inside
 

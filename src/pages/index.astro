@@ -5,7 +5,6 @@ import '@fontsource/anton';
 import '@fontsource/poppins/latin-500.css';
 import '../styles/global.css';
 import { art } from '../data/art';
-import { beeSource } from '../data/bee-source';
 import { cards, gallery } from '../data/cards';
 import { layers, person } from '../data/layers';
 
@@ -143,12 +142,6 @@ const outside = (href: string) => (/^https?:|\.(pdf|mp4)$/.test(href) ? { target
                     </div>
                   ))}
                 </>
-              )}
-              {layer.id === 'bee' && (
-                <details class="source">
-                  <summary>Read the original helper-bee code</summary>
-                  <pre tabindex="0"><code>{beeSource}</code></pre>
-                </details>
               )}
               {layer.sections?.map((part) => (
                 <div class="part">
