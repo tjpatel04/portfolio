@@ -1,0 +1,42 @@
+# TJ Patel portfolio
+
+My work as a deck of cards. Scroll, swipe or use the arrow keys, then open a card for the short version of each job and project.
+
+![The portfolio: a stack of animated cards, with TJ Patel, software engineer at the front](docs/preview.png)
+
+**Software engineer**, working as a forward deployed engineer at Ajaia. Carnegie Mellon '26, Statistics and Machine Learning.
+
+[LinkedIn](https://www.linkedin.com/in/tejas-patel-3aa7b0254/) | [Resume](public/tj-patel-resume.pdf) | [Email](mailto:tpatel@alumni.cmu.edu)
+
+## Inside
+
+- **Work:** client AI products at Ajaia, health-data tools at Telemetrix and a fantasy football backend at Mok Sports.
+- **Seamtell:** video intelligence that explains every alert, with a [27-second demo](public/media/seamtell-demo.mp4).
+- **Landed:** a [free drop calculator](https://landed.dropcalc.workers.dev/) for competitive Fortnite.
+- **Flying Bees:** my [first program](https://github.com/tjpatel04/Flying-Bees), playable in the browser.
+
+## How it's built
+
+- Static [Astro](https://astro.build) and TypeScript, with no UI framework or animation library.
+- Hand-written card motion, SVG and canvas artwork, and a browser port of my first Python game.
+- Works by keyboard, touch and trackpad, respects reduced motion, and reads as one page without JavaScript.
+- A Content-Security-Policy and no third-party scripts.
+
+## Run it
+
+```bash
+npm ci
+npm run dev      # local site
+npm run check    # types
+npm run build    # writes dist/
+```
+
+| To change | Edit |
+|---|---|
+| Words in any panel | `src/data/layers.ts` |
+| Card order, labels and colors | `src/data/cards.ts` |
+| Card artwork | `src/data/art.ts` |
+| Resume | `public/tj-patel-resume.pdf` (no phone number) |
+| Security headers | `vercel.json` |
+
+Media sources and licenses are in `MEDIA.md`.

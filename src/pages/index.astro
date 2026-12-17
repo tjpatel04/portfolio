@@ -1,0 +1,182 @@
+---
+import '@fontsource-variable/funnel-display';
+import '@fontsource-variable/geist-mono';
+import '@fontsource/instrument-serif';
+import '@fontsource/anton';
+import '@fontsource/poppins/latin-500.css';
+import '../styles/global.css';
+import { art } from '../data/art';
+import { beeSource } from '../data/bee-source';
+import { cards, gallery } from '../data/cards';
+import { layers, person } from '../data/layers';
+
+const chapters = [['about', 'About'], ['work', 'Work'], ['play', 'Play'], ['contact', 'Contact']] as const;
+const layerOf = (id: string) => layers.find((layer) => layer.id === id)!;
+const heroOf = (id: string) => cards.find((card) => card.id === id)!.art;
+// Newest first.
+const overview = [
+  ['Experience', ['ajaia', 'nao', 'telemetrix', 'mok', 'viatris', 'cmu', 'beyond'].map(layerOf)],
+  ['Projects', ['seamtell', 'landed', 'bee'].map(layerOf)],
+] as const;
+const title = 'TJ Patel, software engineer';
+const description = 'TJ Patel builds AI products with the people who use them.';
+const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
+const outside = (href: string) => (/^https?:|\.(pdf|mp4)$/.test(href) ? { target: '_blank', rel: 'noopener' } : {});
+---
+
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
+    <title>{title}</title>
+    <meta name="description" content={description} />
+    {Astro.site && <link rel="canonical" href={absolute('/')} />}
+    <meta property="og:type" content="website" />
+    <meta property="og:title" content={title} />
+    <meta property="og:description" content={description} />
+    <meta property="og:url" content={absolute('/')} />
+    <meta property="og:image" content={absolute('/og.png')} />
+    <meta property="og:image:width" content="1200" />
+    <meta property="og:image:height" content="630" />
+    <meta property="og:image:alt" content="TJ Patel, software engineer" />
+    <meta name="twitter:card" content="summary_large_image" />
+    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <script is:inline src="/js.js"></script>
+  </head>
+  <body>
+    <header class="top">
+      <h1 class="sr">{person.name}, {person.role}</h1>
+      <a class="corner" href="#experience">Experience</a>
+      <a class="mark" href="#about" aria-label="About TJ Patel">
+        <svg viewBox="0 0 96 64" aria-hidden="true">
+          <path d="M10 22c14-3 26-5 40-9M30 8c-4 14-10 26-8 34 2 7 11 4 17-4" />
+          <path d="M63 24c-2 14-5 27-12 33-7 5-15 1-11-5 7-9 26-9 39-17" />
+          <path d="M65 10l1 1" />
+        </svg>
+      </a>
+      <div class="corners">
+        <a class="corner" href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a>
+        <a class="corner" href={person.resume} target="_blank" rel="noopener">Resume</a>
+      </div>
+    </header>
+
+    <main>
+      <div class="deck" id="deck" aria-label="Portfolio. Scroll, swipe or use the arrow keys." role="region">
+        {cards.map((card) => (
+          <article class="card" data-chapter={card.chapter} data-id={card.id} data-line={layerOf(card.id).line} data-role={`${layerOf(card.id).kind}, ${layerOf(card.id).when}`}>
+            <button type="button" class="turner" style={`--ground:${card.ground}`} aria-label={`${card.tab}: ${layerOf(card.id).line}`}>
+              <span class="face" set:html={art[card.art]} />
+              <span class="tab" style={`color:${card.ink}`}>{card.tab}</span>
+            </button>
+          </article>
+        ))}
+      </div>
+      <div class="caption" aria-live="polite">
+        <p class="role" id="caption-role">{layerOf(cards[0].id).kind}, {layerOf(cards[0].id).when}</p>
+        <p class="line" id="caption-line">{layerOf(cards[0].id).line}</p>
+        <p class="hint"><span id="caption-count">1 of {cards.length}</span><button type="button" id="read">Read more</button></p>
+      </div>
+      <nav class="filters" aria-label="Jump to">
+        {chapters.map(([id, name]) => (
+          <button type="button" data-jump={id} aria-current={id === 'about' ? 'true' : 'false'}>{name}</button>
+        ))}
+      </nav>
+    </main>
+
+    <dialog class="sheet" id="sheet" aria-labelledby="sheet-title">
+      <button class="close" id="close" type="button" aria-label="Close">
+        <svg viewBox="0 0 16 16" aria-hidden="true"><path d="M4 4l8 8M12 4l-8 8" /></svg>
+      </button>
+      <div class="sheet-scroll" id="sheet-body" tabindex="-1" />
+    </dialog>
+
+    {/* Every sheet is real HTML. With no script they read as one long page. */}
+    <div class="sheets" id="sheets">
+      <section id="sheet-experience">
+        <div class="column">
+          {overview.map(([name, list], i) => (
+            <>
+              {i === 0 ? <h2 class="title">{name}</h2> : <h3>{name}</h3>}
+              <ul class="rows">
+                {list.map((layer) => (
+                  <li><a href={`#${layer.id}`}><b>{layer.title}</b><span>{layer.kind}</span><time>{layer.when}</time></a></li>
+                ))}
+              </ul>
+            </>
+          ))}
+          <p class="links"><a href={person.resume} target="_blank" rel="noopener">Resume (PDF)</a></p>
+        </div>
+      </section>
+
+      {layers.map((layer) => {
+        const hero = heroOf(layer.id);
+        return (
+          <section id={`sheet-${layer.id}`}>
+            {layer.id === 'bee' ? (
+              <div class="game" data-game>
+                <canvas width="800" height="800" aria-label="Flying Bees game. Move with the pointer or the arrow keys." tabindex="0" />
+                <div class="levels">
+                  {['Easy', 'Medium', 'Hard'].map((name, i) => <button type="button" data-level={i}>{name}</button>)}
+                </div>
+                <p class="score" aria-live="polite">Pick a level</p>
+              </div>
+            ) : <div class="hero" set:html={art[hero]} />}
+            <div class="column">
+              <p class="meta">{layer.kind}<span>{layer.when}</span></p>
+              <h2 class="title">{layer.title}</h2>
+              <p class="lead">{layer.line}</p>
+              {layer.action && <a class="action" href={layer.action[1]} {...outside(layer.action[1])} data-play={layer.media?.type === 'video' ? '' : undefined}>{layer.action[0]}</a>}
+              {layer.media && (
+                <figure class="media">
+                  {layer.media.type === 'video' ? (
+                    <video controls muted playsinline preload="none" poster={layer.media.poster} src={layer.media.src} aria-label={layer.media.label} />
+                  ) : (
+                    <a href={layer.media.href} target="_blank" rel="noopener"><img src={layer.media.src} width="1280" height="720" loading="lazy" alt={layer.media.label} /></a>
+                  )}
+                  <figcaption>{layer.media.credit}</figcaption>
+                </figure>
+              )}
+              {layer.facts && <dl class="facts">{layer.facts.map(([value, name]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>}
+              {layer.points && <ul class="points">{layer.points.map((text) => <li>{text}</li>)}</ul>}
+              {layer.highlights && (
+                <>
+                  <h3 class="label">Highlights</h3>
+                  {layer.highlights.map((item) => (
+                    <div class="highlight">
+                      <h4>{item.title}<span>{item.kind}</span></h4>
+                      <ul class="points">{item.points.map((text) => <li>{text}</li>)}</ul>
+                      {item.link && <p class="links"><a href={item.link[1]}>{item.link[0]}</a></p>}
+                    </div>
+                  ))}
+                </>
+              )}
+              {layer.id === 'bee' && (
+                <details class="source">
+                  <summary>Read the original helper-bee code</summary>
+                  <pre tabindex="0"><code>{beeSource}</code></pre>
+                </details>
+              )}
+              {layer.sections?.map((part) => (
+                <div class="part">
+                  <h3>{part.heading}</h3>
+                  {part.when && <p class="meta">{part.when}</p>}
+                  <ul class="points">{part.points.map((text) => <li>{text}</li>)}</ul>
+                  {part.links && <p class="links">{part.links.map(([name, href]) => <a href={href} {...outside(href)}>{name}</a>)}</p>}
+                </div>
+              ))}
+              {layer.stack && <p class="tools">{layer.stack.join(', ')}</p>}
+              {layer.links && <p class="links">{layer.links.map(([name, href]) => <a href={href} {...outside(href)}>{name}</a>)}</p>}
+              {layer.id === 'about' && <p class="links"><a href="#experience">Experience</a><a href="#contact">Say hi</a><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={person.resume} target="_blank" rel="noopener">Resume</a></p>}
+            </div>
+            {gallery[layer.id] && <div class="gallery">{gallery[layer.id].map((id) => <div set:html={art[id]} />)}</div>}
+          </section>
+        );
+      })}
+    </div>
+
+    <script>
+      import '../scripts/app';
+    </script>
+  </body>
+</html>
