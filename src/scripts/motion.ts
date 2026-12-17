@@ -1,4 +1,4 @@
-// Artwork that CSS cannot animate: the train film and the Ajaia field. Both run only while they can be seen.
+// Artwork that CSS cannot animate: the films and the Ajaia field. They run only while they can be seen.
 import { drawField } from './ajaia-field';
 
 /** Starts the moving artwork under `root` and returns a function that stops it. */

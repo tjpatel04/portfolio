@@ -37,7 +37,7 @@ export function createDeck(root: HTMLElement, onActivate: (card: HTMLElement) =>
     const short = screenHeight < 520;
     const compact = width < 760 && screenHeight < 700;
     const above = short ? 56 : compact ? 82 : width < 760 ? 104 : 92;
-    const below = short ? 92 : compact ? 172 : width < 760 ? 208 : 178;
+    const below = short ? 92 : compact ? 194 : width < 760 ? 208 : 178;
     // The stack is never wider than the screen and always fits between the mark and the filters.
     cardHeight = Math.min((screenHeight - above - below) / (1 + RISE), (width - 32) / 1.5, 360);
     const space = screenHeight - above - below - cardHeight * (1 + RISE);

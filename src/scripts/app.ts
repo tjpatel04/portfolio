@@ -12,14 +12,14 @@ const captionRole = $('#caption-role');
 const captionCount = $('#caption-count');
 const deckRoot = $('#deck');
 // Detach the source sections so ids are never duplicated.
-const sources = new Map([...document.querySelectorAll<HTMLElement>('#sheets > section')].map((section) => [section.id.replace('sheet-', ''), section]));
+const sources = new Map([...document.querySelectorAll<HTMLElement>('#sheets > section')].map((section) => [section.id, section]));
 $('#sheets').remove();
 
 let stopGame: (() => void) | null = null;
 let stopMotion: (() => void) | null = null;
 mountMotion(deckRoot, () => document.documentElement.classList.contains('sheet-open'));
 
-const jumps = [...document.querySelectorAll<HTMLButtonElement>('[data-jump]')];
+const tabs = [...document.querySelectorAll<HTMLButtonElement>('.filters [data-jump]')];
 const cards = [...deckRoot.querySelectorAll<HTMLElement>('.card')];
 const open = (card: HTMLElement) => { location.hash = card.dataset.id!; };
 
@@ -27,13 +27,21 @@ const deck = createDeck(deckRoot, open, (card, index) => {
   captionRole.textContent = card.dataset.role!;
   captionLine.textContent = card.dataset.line!;
   captionCount.textContent = `${index + 1} of ${cards.length}`;
-  for (const button of jumps) button.setAttribute('aria-current', String(button.dataset.jump === card.dataset.chapter));
+  for (const button of tabs) button.setAttribute('aria-current', String(button.dataset.jump === card.dataset.chapter));
 });
 
 $('#read').addEventListener('click', () => open(deck.front()));
-for (const button of jumps) {
-  button.addEventListener('click', () => deck.jump(cards.findIndex((card) => card.dataset.chapter === button.dataset.jump)));
-}
+const jump = (chapter: string) => deck.jump(cards.findIndex((card) => card.dataset.chapter === chapter));
+// From inside a panel the slide waits for the panel to close, so it can be seen.
+let next = '';
+document.addEventListener('click', (event) => {
+  const link = (event.target as Element).closest<HTMLElement>('[data-jump]');
+  if (!link || event.metaKey || event.ctrlKey || event.shiftKey) return;
+  event.preventDefault();
+  if (!shown) return jump(link.dataset.jump!);
+  next = link.dataset.jump!;
+  close();
+});
 
 // Each history entry records how many sheets deep it is, so Close can step back to the deck
 // and the Back button never reopens what was just closed.
@@ -42,6 +50,11 @@ let shown = '';
 let closing = false;
 
 function route() {
+  // Experience used to be a panel. Links to it land on the Work cards.
+  if (location.hash === '#experience') {
+    history.replaceState(null, '', location.pathname + location.search);
+    next = 'work';
+  }
   const id = location.hash.slice(1);
   const source = sources.get(id);
   if (source) {
@@ -51,9 +64,13 @@ function route() {
     depth = 0;
   }
   closing = false;
-  const next = source ? id : '';
-  if (next === shown) return; // popstate and hashchange both fire for one navigation
-  shown = next;
+  if (!source && next) {
+    jump(next);
+    next = '';
+  }
+  const panel = source ? id : '';
+  if (panel === shown) return; // popstate and hashchange both fire for one navigation
+  shown = panel;
   stopGame?.();
   stopGame = null;
   stopMotion?.();

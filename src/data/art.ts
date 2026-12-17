@@ -24,8 +24,6 @@ const text = (value: string, x: number, y: number, size: number, fill: string, f
 
 const beeShape = `<g class="a-flap"><ellipse cx="-12" cy="-43" rx="22" ry="34" fill="${W}" transform="rotate(-18 -12 -43)"/><ellipse cx="20" cy="-41" rx="18" ry="30" fill="${W}" transform="rotate(20 20 -41)"/></g><ellipse rx="62" ry="43" fill="#ffd12e"/><path d="M-27-38q-14 38 0 76l17 5q-14-42 0-86zM12-42q-14 42 0 84l17-6q-12-36 0-72z" fill="${K}"/><circle cx="61" cy="-7" r="27" fill="${K}"/><circle cx="69" cy="-14" r="7" fill="${W}"/><path d="M-61-5l-20 5 20 6z" fill="${K}"/>`;
 const bee = (x: number, y: number, s = 1) => `<g transform="translate(${x} ${y}) scale(${s})">${beeShape}</g>`;
-const person = (x: number, y: number, color: string, s = 1) =>
-  `<g transform="translate(${x} ${y}) scale(${s})" fill="${color}"><circle cy="-92" r="27"/><path d="M-38 0v-27a38 38 0 0 1 76 0V0z"/></g>`;
 
 // Telemetrix: a monitor that never stops. The trace repeats every 600 units, so sliding it by 600 loops cleanly.
 const READINGS = [300, 286, 262, 270, 310, 338, 330, 296, 258, 250, 276, 298];
@@ -83,7 +81,6 @@ export const art: Record<string, string> = {
     const step = TRAIL.length - i; // painted from the back
     return `<g class="a-trail" style="--drop:${step * 13}px;--delay:${step * -90}ms">${text('TJ PATEL', 300, 262 - step * 27, 138 - step * 13, color, 'tall')}</g>`;
   }).join('')}${text('TJ PATEL', 300, 262, 138, W, 'tall')}${text('software engineer', 292, 322, 30, W, 'mono')}<rect class="a-blink" x="452" y="297" width="15" height="30" fill="${W}"/>`),
-  portal: svg('#12b886', `<path d="M170 400V190a130 130 0 0 1 260 0v210z" fill="#06392d"/><path d="M214 400V198a86 86 0 0 1 172 0v202z" fill="#b9f5d8"/>${person(300, 400, '#06392d', 1.15)}`),
   seamtell: `<span class="film"><video data-film muted loop playsinline preload="none" disablepictureinpicture poster="/media/train.jpg" src="/media/train.mp4" aria-hidden="true" tabindex="-1"></video>${watch()}</span>`,
   landed: svg('#0b0c0e', drop()),
   telemetrix: svg(TELEMETRIX.teal, `${monitor()}${trace()}<g class="a-breathe"><rect x="205" y="72" width="190" height="190" rx="46" fill="#fff"/><svg x="226" y="93" width="148" height="148" viewBox="34 34 132 132">${logo('telemetrix.jpg', 0, 0, 200, 200)}</svg></g>`),
@@ -92,14 +89,11 @@ export const art: Record<string, string> = {
   // Navy, sky, Poppins and the arc over a horizon all come from ajaia.ai.
   ajaia: `<span class="field">${svg(AJAIA.night, `<circle cx="300" cy="765" r="470" fill="${AJAIA.navy}"/><circle cx="300" cy="765" r="470" fill="none" stroke="${AJAIA.sky}" stroke-width="2" opacity=".35"/>${logo('ajaia.png', 162, 78, 276, 66.1)}`)}<canvas data-field aria-hidden="true"></canvas></span>`,
   bee: svg('#63c7ff', `<path class="a-dash" d="M20 330C100 390 190 300 140 250S120 120 250 190" fill="none" stroke="${W}" stroke-width="6" stroke-dasharray="4 18" stroke-linecap="round"/><g class="a-float">${bee(335, 210, 1.8)}</g>`),
-  buggy: svg('#ffd12e', `<path d="M0 330L600 250v150H0z" fill="${K}"/><g transform="rotate(-7.6 300 280)"><path d="M188 258q10-74 122-74 138 0 160 74z" fill="#ff3b1f"/><path d="M330 200q52 2 70 34h-70z" fill="${K}"/><path d="M196 250l-80-88" stroke="${K}" stroke-width="9"/>${[234, 426].map((x) => `<circle cx="${x}" cy="260" r="27" fill="${K}"/><circle cx="${x}" cy="260" r="10" fill="${W}"/>`).join('')}</g>`),
-  chair: svg('#b3122f', ['HEAD', 'BUGGY', 'CHAIR'].map((word, i) => text(word, 300, 136 + i * 112, 124, '#ffd9df', 'tall')).join('')),
+  buggy: `<span class="film"><video data-film muted loop playsinline preload="none" disablepictureinpicture poster="/media/buggy.jpg" src="/media/buggy.mp4" aria-hidden="true" tabindex="-1"></video></span>`,
   baseball: svg('#f7f5ef', `<circle cx="300" cy="200" r="150" fill="#fff" stroke="#ddd8cc" stroke-width="4"/><g fill="none" stroke="#d92b2b" stroke-width="7"><path d="M205 84q105 116 0 232M395 84q-105 116 0 232"/><g stroke-dasharray="5 14" stroke-width="30"><path d="M205 84q105 116 0 232M395 84q-105 116 0 232"/></g></g>`),
   hoops: svg('#ff7a1a', `<circle cx="300" cy="200" r="178" fill="none" stroke="${K}" stroke-width="10"/><path d="M122 200h356M300 22v356M174 74q104 126 0 252M426 74q-104 126 0 252" fill="none" stroke="${K}" stroke-width="10"/>`),
   golf: svg('#8bd17c', `<ellipse cx="300" cy="410" rx="390" ry="150" fill="#3d9652"/><ellipse cx="318" cy="305" rx="34" ry="10" fill="${K}"/><path d="M318 305V70" stroke="${W}" stroke-width="8"/><path d="M318 72l108 36-108 36z" fill="#ff3b1f"/><circle cx="204" cy="326" r="17" fill="${W}"/>`),
-  vinyl: svg('#8f7cff', `<g class="a-spin"><circle cx="300" cy="200" r="164" fill="${K}"/>${[140, 118, 96].map((r) => `<circle cx="300" cy="200" r="${r}" fill="none" stroke="#333" stroke-width="3"/>`).join('')}<circle cx="300" cy="200" r="58" fill="#ff3b1f"/><circle cx="300" cy="170" r="9" fill="${W}"/><circle cx="300" cy="200" r="6" fill="${W}"/></g>`),
   warriors: svg('#1d428a', `${text('GOLDEN', 300, 186, 152, '#ffc72c', 'tall')}${text('STATE', 300, 336, 152, '#ffc72c', 'tall')}`),
   // The official stacked wordmark in white on Carnegie Red, per brand.cmu.edu: unaltered, with nothing paired to it.
   cmu: svg(CMU.red, logo('cmu.svg', 168, 118, 264, 168.2)),
-  envelope: svg('#ff3b1f', `<path d="M135 170L300 64 465 170z" fill="#c92710"/><g class="a-letter"><rect x="170" y="96" width="260" height="190" rx="10" fill="#fff"/>${text('hi!', 300, 176, 76, '#ff3b1f', 'serif')}</g><path d="M135 170L300 270 465 170V334a12 12 0 0 1-12 12H147a12 12 0 0 1-12-12z" fill="${W}"/><path d="M142 342L270 252M458 342L330 252" fill="none" stroke="#ff3b1f" stroke-width="5" opacity=".35"/>`),
 };

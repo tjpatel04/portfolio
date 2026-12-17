@@ -12,15 +12,18 @@ My work as a deck of cards. Scroll, swipe or use the arrow keys, then open a car
 
 ## Inside
 
-- **Work:** client AI products at Ajaia, health-data tools at Telemetrix and a fantasy football backend at Mok Sports.
-- **Seamtell:** video intelligence that explains every alert, with a [27-second demo](public/media/seamtell-demo.mp4).
-- **Landed:** a [free drop calculator](https://landed.dropcalc.workers.dev/) for competitive Fortnite.
+The deck has three groups: About, Work and Projects.
+
+- **About:** me, Carnegie Mellon, and SigEp, with a [montage of my three Buggy races](public/media/buggy.mp4).
+- **Work:** client AI products at Ajaia, health-data tools at Telemetrix, a fantasy football backend at Mok Sports and corporate affairs research at Viatris.
+- **Landed:** a [platform that finds the fastest drop](https://landed.dropcalc.workers.dev/) in competitive Fortnite, using game physics and terrain data.
+- **Seamtell:** an AI platform that helps spot unsafe events on camera, with a [27-second demo](public/media/seamtell-demo.mp4).
 - **Flying Bees:** my [first program](https://github.com/tjpatel04/Flying-Bees), playable in the browser.
 
 ## How it's built
 
 - Static [Astro](https://astro.build) and TypeScript, with no UI framework or animation library.
-- Hand-written card motion, SVG and canvas artwork, and a browser port of my first Python game.
+- Hand-written card motion, SVG, canvas and film artwork, and a browser port of my first Python game.
 - Works by keyboard, touch and trackpad, respects reduced motion, and reads as one page without JavaScript.
 - A Content-Security-Policy and no third-party scripts.
 
@@ -38,6 +41,7 @@ npm run build    # writes dist/
 | Words in any panel | `src/data/layers.ts` |
 | Card order, labels and colors | `src/data/cards.ts` |
 | Card artwork | `src/data/art.ts` |
+| Tab icon | `public/favicon.svg`, with `favicon.ico` and `apple-touch-icon.png` rendered from it |
 | Resume | `public/tj-patel-resume.pdf` (no phone number) |
 | Security headers | `vercel.json` |
 

@@ -1,7 +1,6 @@
 ---
 import '@fontsource-variable/funnel-display';
 import '@fontsource-variable/geist-mono';
-import '@fontsource/instrument-serif';
 import '@fontsource/anton';
 import '@fontsource/poppins/latin-500.css';
 import '../styles/global.css';
@@ -10,16 +9,14 @@ import { beeSource } from '../data/bee-source';
 import { cards, gallery } from '../data/cards';
 import { layers, person } from '../data/layers';
 
-const chapters = [['about', 'About'], ['work', 'Work'], ['play', 'Play'], ['contact', 'Contact']] as const;
+const chapters = [['about', 'About'], ['work', 'Work'], ['projects', 'Projects']] as const;
 const layerOf = (id: string) => layers.find((layer) => layer.id === id)!;
 const heroOf = (id: string) => cards.find((card) => card.id === id)!.art;
-// Newest first.
-const overview = [
-  ['Experience', ['ajaia', 'nao', 'telemetrix', 'mok', 'viatris', 'cmu', 'beyond'].map(layerOf)],
-  ['Projects', ['seamtell', 'landed', 'bee'].map(layerOf)],
-] as const;
+// Chapter links slide the deck. With no script they lead to the chapter's first section.
+const startOf = (chapter: string) => `#${cards.find((card) => card.chapter === chapter)!.id}`;
+// The tab shows just the name. Link previews get the headline too.
 const title = 'TJ Patel, software engineer';
-const description = 'TJ Patel builds AI products with the people who use them.';
+const description = 'TJ Patel is a software engineer who loves building software that makes people’s lives easier.';
 const absolute = (path: string) => (Astro.site ? new URL(path, Astro.site).href : path);
 const outside = (href: string) => (/^https?:|\.(pdf|mp4)$/.test(href) ? { target: '_blank', rel: 'noopener' } : {});
 ---
@@ -29,7 +26,7 @@ const outside = (href: string) => (/^https?:|\.(pdf|mp4)$/.test(href) ? { target
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <title>{title}</title>
+    <title>{person.name}</title>
     <meta name="description" content={description} />
     {Astro.site && <link rel="canonical" href={absolute('/')} />}
     <meta property="og:type" content="website" />
@@ -41,13 +38,15 @@ const outside = (href: string) => (/^https?:|\.(pdf|mp4)$/.test(href) ? { target
     <meta property="og:image:height" content="630" />
     <meta property="og:image:alt" content="TJ Patel, software engineer" />
     <meta name="twitter:card" content="summary_large_image" />
-    <link rel="icon" href="/favicon.svg" type="image/svg+xml" />
+    <link rel="icon" href="/favicon.ico?v=2" sizes="32x32" />
+    <link rel="icon" href="/favicon.svg?v=2" type="image/svg+xml" />
+    <link rel="apple-touch-icon" href="/apple-touch-icon.png" />
     <script is:inline src="/js.js"></script>
   </head>
   <body>
     <header class="top">
       <h1 class="sr">{person.name}, {person.role}</h1>
-      <a class="corner" href="#experience">Experience</a>
+      <a class="corner" href={startOf('work')} data-jump="work">Experience</a>
       <a class="mark" href="#about" aria-label="About TJ Patel">
         <svg viewBox="0 0 96 64" aria-hidden="true">
           <path d="M10 22c14-3 26-5 40-9M30 8c-4 14-10 26-8 34 2 7 11 4 17-4" />
@@ -93,26 +92,11 @@ const outside = (href: string) => (/^https?:|\.(pdf|mp4)$/.test(href) ? { target
 
     {/* Every sheet is real HTML. With no script they read as one long page. */}
     <div class="sheets" id="sheets">
-      <section id="sheet-experience">
-        <div class="column">
-          {overview.map(([name, list], i) => (
-            <>
-              {i === 0 ? <h2 class="title">{name}</h2> : <h3>{name}</h3>}
-              <ul class="rows">
-                {list.map((layer) => (
-                  <li><a href={`#${layer.id}`}><b>{layer.title}</b><span>{layer.kind}</span><time>{layer.when}</time></a></li>
-                ))}
-              </ul>
-            </>
-          ))}
-          <p class="links"><a href={person.resume} target="_blank" rel="noopener">Resume (PDF)</a></p>
-        </div>
-      </section>
-
-      {layers.map((layer) => {
+      {cards.map(({ id }) => {
+        const layer = layerOf(id);
         const hero = heroOf(layer.id);
         return (
-          <section id={`sheet-${layer.id}`}>
+          <section id={layer.id}>
             {layer.id === 'bee' ? (
               <div class="game" data-game>
                 <canvas width="800" height="800" aria-label="Flying Bees game. Move with the pointer or the arrow keys." tabindex="0" />
@@ -139,14 +123,23 @@ const outside = (href: string) => (/^https?:|\.(pdf|mp4)$/.test(href) ? { target
               )}
               {layer.facts && <dl class="facts">{layer.facts.map(([value, name]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>}
               {layer.points && <ul class="points">{layer.points.map((text) => <li>{text}</li>)}</ul>}
+              {layer.tab && <a class="chip" href={startOf(layer.tab[1])} data-jump={layer.tab[1]}>{layer.tab[0]}</a>}
+              {layer.contact && (
+                <div class="contact">
+                  <h3>Contact me</h3>
+                  <p class="links">{layer.contact.map(([name, href]) => <a href={href} {...outside(href)}>{name}</a>)}</p>
+                </div>
+              )}
               {layer.highlights && (
                 <>
                   <h3 class="label">Highlights</h3>
                   {layer.highlights.map((item) => (
                     <div class="highlight">
                       <h4>{item.title}<span>{item.kind}</span></h4>
+                      {item.line && <p class="summary">{item.line}</p>}
+                      {item.facts && <dl class="facts">{item.facts.map(([value, name]) => <div><dt>{name}</dt><dd>{value}</dd></div>)}</dl>}
                       <ul class="points">{item.points.map((text) => <li>{text}</li>)}</ul>
-                      {item.link && <p class="links"><a href={item.link[1]}>{item.link[0]}</a></p>}
+                      {item.stack && <p class="tools">{item.stack.join(', ')}</p>}
                     </div>
                   ))}
                 </>
@@ -167,7 +160,7 @@ const outside = (href: string) => (/^https?:|\.(pdf|mp4)$/.test(href) ? { target
               ))}
               {layer.stack && <p class="tools">{layer.stack.join(', ')}</p>}
               {layer.links && <p class="links">{layer.links.map(([name, href]) => <a href={href} {...outside(href)}>{name}</a>)}</p>}
-              {layer.id === 'about' && <p class="links"><a href="#experience">Experience</a><a href="#contact">Say hi</a><a href={person.linkedin} target="_blank" rel="noopener">LinkedIn</a><a href={person.resume} target="_blank" rel="noopener">Resume</a></p>}
+              {layer.id === 'about' && <p class="links"><a href={startOf('work')} data-jump="work">See my experience</a></p>}
             </div>
             {gallery[layer.id] && <div class="gallery">{gallery[layer.id].map((id) => <div set:html={art[id]} />)}</div>}
           </section>

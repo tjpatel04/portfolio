@@ -19,11 +19,14 @@ export interface Layer {
   /** The one sentence a recruiter should leave with. Shown under the deck and at the top of the sheet. */
   line: string;
   points?: string[];
+  /** A tab straight after the points. It slides the deck to that chapter. */
+  tab?: [label: string, chapter: 'about' | 'work' | 'projects'];
+  contact?: Link[];
   /** Something to open, right under the lead. */
   action?: Link;
   media?: { type: 'video' | 'image'; src: string; poster?: string; label: string; credit: string; href?: string };
   facts?: [value: string, label: string][];
-  highlights?: { title: string; kind: string; points: string[]; link?: Link }[];
+  highlights?: { title: string; kind: string; line?: string; facts?: [value: string, label: string][]; points: string[]; stack?: string[] }[];
   sections?: Section[];
   stack?: string[];
   links?: Link[];
@@ -32,6 +35,8 @@ export interface Layer {
 export const person = {
   name: 'TJ Patel',
   role: 'Software engineer',
+  email: 'tpatel@alumni.cmu.edu',
+  github: 'https://github.com/tjpatel04',
   linkedin: 'https://www.linkedin.com/in/tejas-patel-3aa7b0254/',
   resume: '/tj-patel-resume.pdf',
 };
@@ -39,11 +44,18 @@ export const person = {
 export const layers: Layer[] = [
   {
     id: 'about', title: 'TJ Patel', kind: 'Software engineer', when: '2026',
-    line: 'I build AI products with the people who use them.',
+    line: 'Hey, I’m TJ. I love building software that makes people’s lives easier.',
     points: [
-      'Software engineer at Ajaia, building for healthcare, transportation and professional-services clients.',
-      'I find where the work hurts, build the thing, and help get it into people’s hands.',
-      'Carnegie Mellon ’26, Statistics and Machine Learning.',
+      'I have a lot of experience in healthcare and startups, from Telemetrix to my current role at Ajaia.',
+      'I graduated from Carnegie Mellon University in 2026 with a BS in Statistics and Machine Learning.',
+      'I’ve also worked on a few fun projects.',
+    ],
+    tab: ['See my projects', 'projects'],
+    contact: [
+      [person.email, `mailto:${person.email}`],
+      ['LinkedIn', person.linkedin],
+      ['GitHub', person.github],
+      ['Resume', person.resume],
     ],
     sections: [{
       heading: 'What I build with',
@@ -52,6 +64,9 @@ export const layers: Layer[] = [
         'Frameworks: React, Flask, FastAPI, Pydantic, NumPy, Pandas, Matplotlib and Playwright.',
         'Tools: Docker, Git, GitLab, Azure DevOps, Azure Data Studio, Postman, AWS, Grafana, Jupyter, Excel, Codex and Claude Code.',
       ],
+    }, {
+      heading: 'Off the clock',
+      points: ['Baseball, basketball, golf and running.', 'Following the Warriors.'],
     }],
   },
   {
@@ -59,57 +74,47 @@ export const layers: Layer[] = [
     line: 'Taking client AI products from discovery to rollout.',
     points: [
       'Lead client discovery and turn pain points into AI roadmaps.',
-      'Build the apps, from healthcare automation and physician matching to video analytics.',
-      'Run demos and rollouts, and use adoption data to decide what’s next.',
+      'Architect and build tailored solutions that solve those pain points for each client.',
+      'Run demos and present to clients and stakeholders.',
+      'Deploy and lead rollouts, using adoption data to decide what’s next.',
     ],
     highlights: [
       {
-        title: 'Nao Medical', kind: 'Patient portal',
+        title: 'Nao Medical', kind: 'Patient portal, Jun 2026',
+        line: 'A front-desk check-in portal for a New York City-based clinic chain.',
+        facts: [['12', 'clinic sites'], ['2,000+', 'patients a week'], ['$100K+', 'payments collected']],
         points: [
-          'Deployed across 16 clinics, serving 2,000+ patients a week.',
-          '$100K+ in patient payments collected through digital check-in.',
+          'Designed and built the portal, bringing digital check-in and copay collection into one place.',
+          'Gave front-desk staff a single workspace for routine tasks outside the medical record system.',
+          'Automated patient outreach to streamline front-desk operations.',
+          'Led deployment and adoption across all 12 clinic sites, resolving issues clinic by clinic.',
         ],
-        link: ['See the patient portal', '#nao'],
+        stack: ['React', 'JavaScript'],
       },
       {
-        title: 'MTA', kind: 'TransitVision prototype',
+        title: 'HR support agent', kind: 'Consulting firm',
+        line: 'An AI agent that supports a consulting firm’s HR team.',
         points: [
-          'Flagged track intrusions, crowd risks and assaults in sampled footage for operator review.',
-          'Gave operators controls to escalate, dismiss, log decisions and tune sensitivity.',
-        ],
-      },
-      {
-        title: 'HR agent', kind: 'Consulting firm',
-        points: [
-          'Built in Copilot Studio to address 200 of 700 monthly requests, with cited answers and escalation.',
-          'Raised answer accuracy from 49% to 85% on the original baseline test.',
+          'Designed and built the agent in Copilot Studio to help automate 200 of the team’s 700 monthly requests.',
+          'Set it up to give cited answers and route questions to HR specialists when a person is needed.',
+          'Refined it through testing with HR staff, raising answer accuracy from 49% to 85% on the original baseline test.',
         ],
       },
       {
         title: 'Research agent', kind: 'Consulting firm',
+        line: 'An AI agent that helps the same firm’s consultants with their research.',
         points: [
-          'Deployed inside the firm’s research workflow, returning cited results.',
-          'Hands off to the research team through built-in escalation.',
+          'Built and deployed the agent, integrating it into the firm’s existing research workflow.',
+          'Gave consultants research results with citations, so they can check the sources.',
+          'Added escalation to the research team for when consultants need more support.',
         ],
       },
     ],
     stack: ['React', 'JavaScript', 'Python', 'Copilot Studio', 'Cloud services', 'LLM APIs'],
   },
   {
-    id: 'nao', title: 'Nao Medical', kind: 'Patient portal at Ajaia', when: 'Jun 2026',
-    line: 'A check-in portal used by 2,000+ patients a week.',
-    facts: [['16', 'clinic sites'], ['2,000+', 'patients a week'], ['$100K+', 'payments collected']],
-    points: [
-      'Built and deployed digital check-in and copay collection.',
-      'Gave front-desk staff a workspace for routine work outside the medical record system.',
-      'Automated patient outreach and cut schedule refreshes from every 30 minutes to every 15.',
-      'Monitored adoption and fixed issues clinic by clinic.',
-    ],
-    stack: ['React', 'JavaScript'],
-  },
-  {
     id: 'seamtell', title: 'Seamtell', kind: 'Video intelligence project', when: 'Dec 2026',
-    line: 'Video intelligence that explains every alert.',
+    line: 'An AI platform that helps spot unsafe events on camera.',
     action: ['Watch the 27-second demo', '/media/seamtell-demo.mp4'],
     media: {
       type: 'video', src: '/media/seamtell-demo.mp4', poster: '/media/seamtell-demo.jpg',
@@ -117,11 +122,10 @@ export const layers: Layer[] = [
       credit: 'Sample footage: MEVA dataset, Kitware / IARPA, CC BY 4.0, staged with actors.',
     },
     points: [
-      'Turns video files and camera streams into events for a person to review.',
-      'Shows why each alert fired, then lets the reviewer confirm, escalate or dismiss it.',
-      'Runs detection, tracking and rules locally, with no face recognition.',
-      'Starts from six templates: security, perimeter, transit, retail, warehouse and traffic.',
-      'A working prototype, not yet in production.',
+      'There’s far more security footage than people can watch, so Seamtell helps watch it for them.',
+      'Uses an AI vision model to help detect unsafe events, like someone in a restricted area, a crowd forming or a vehicle too close to a person.',
+      'Flags what happened and why, so a person can check the video and decide what to do next.',
+      'Can be set up for different places, from train stations to warehouses and stores.',
     ],
     stack: ['React', 'Python', 'FastAPI', 'YOLOX', 'ONNX Runtime', 'SQLite', 'FFmpeg'],
   },
@@ -172,23 +176,25 @@ export const layers: Layer[] = [
   {
     id: 'cmu', title: 'Carnegie Mellon', kind: 'Education', when: '2022 to 2026',
     line: 'BS in Statistics and Machine Learning.',
-    points: [
-      'Machine learning, NLP and modern regression.',
-      'Algorithms, software engineering and database design.',
-      'Data analytics, statistical computing and designing human software.',
-      'Sigma Phi Epsilon, Asian Students Association and Buggy.',
+    sections: [
+      {
+        heading: 'Coursework',
+        points: [
+          'Machine learning: Introduction to Machine Learning and Natural Language Processing.',
+          'Statistics and data: Modern Regression, Advanced Data Analytics and Statistical Computing.',
+          'Computer science: Fundamentals of Programming and Computer Science, Data Structures and Algorithms, and Algorithm Design and Analysis.',
+          'Building software: Foundations of Software Engineering, Database Design and Development, and Designing Human Software.',
+        ],
+      },
+      {
+        heading: 'Activities',
+        points: ['Sigma Phi Epsilon, Asian Students Association and Buggy.'],
+      },
     ],
-    sections: [{
-      heading: 'Software engineering project: NodeBB', when: 'Spring 2025',
-      points: [
-        'Refactored complex JavaScript and resolved SonarCloud warnings, improving reliability by 25%.',
-        'Added unit tests to CI, increasing coverage by 15%.',
-      ],
-    }],
   },
   {
     id: 'landed', title: 'Landed', kind: 'Personal project', when: 'Dec 2026',
-    line: 'A free drop calculator for competitive Fortnite.',
+    line: 'A platform that finds the fastest drop in competitive Fortnite.',
     action: ['Open Landed', 'https://landed.dropcalc.workers.dev/'],
     media: {
       type: 'image', src: '/media/landed.jpg', href: 'https://landed.dropcalc.workers.dev/maps/fortnite-infinite',
@@ -196,10 +202,11 @@ export const layers: Layer[] = [
       credit: 'Portions of the materials used are trademarks and/or copyrighted works of Epic Games, Inc. All rights reserved by Epic. This material is not official and is not endorsed by Epic.',
     },
     points: [
-      'Click the bus route and your spot to learn when to jump.',
-      'Plans drops for solos through squads, shared with one link.',
-      'Reads the bus route from a screenshot without uploading it.',
-      'Timings are checked against real pro drops.',
+      'Every Fortnite match starts with players jumping from a flying bus, and landing first gives them a head start.',
+      'Uses in-game physics and terrain data to simulate the best and fastest drop to the spot a player picks.',
+      'Tested against hundreds of real player drops, including pros in tournaments.',
+      'Shows players when to jump and lets them share the plan with their team.',
+      'Free to use and built for the competitive Fortnite scene.',
     ],
     stack: ['Next.js', 'React', 'TypeScript', 'Cloudflare Workers'],
   },
@@ -230,6 +237,15 @@ export const layers: Layer[] = [
         links: [['What is Buggy?', 'https://cmubuggy.org/']],
       },
       {
+        heading: 'Check out our races here',
+        points: ['I raced all three years: hill 2 in 2024 and 2025, and hill 4 in 2026.'],
+        links: [
+          ['2024 race', 'https://www.youtube.com/watch?v=abkk786-YMw&t=9s'],
+          ['2025 race', 'https://www.youtube.com/watch?v=m5LSYBD6B78&t=27s'],
+          ['2026 race', 'https://www.youtube.com/watch?v=EXQ-UmJaRyE&t=44s'],
+        ],
+      },
+      {
         heading: 'Rush Chair',
         points: [
           'Led recruitment events and planned rush themes and designs.',
@@ -237,15 +253,6 @@ export const layers: Layer[] = [
           'Also Social Chair, and took part in the Homeless Kids Education Fund.',
         ],
       },
-      {
-        heading: 'Off the clock',
-        points: ['Baseball, basketball, golf and running.', 'Curating playlists and following the Warriors.'],
-      },
     ],
-  },
-  {
-    id: 'contact', title: 'Say hi', kind: 'Contact', when: 'Any time',
-    line: 'The best way to reach me is email.',
-    links: [['tpatel@alumni.cmu.edu', 'mailto:tpatel@alumni.cmu.edu'], ['LinkedIn', 'https://www.linkedin.com/in/tejas-patel-3aa7b0254/'], ['GitHub', 'https://github.com/tjpatel04'], ['Resume', '/tj-patel-resume.pdf']],
   },
 ];
